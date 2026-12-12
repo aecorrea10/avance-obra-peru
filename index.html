@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Instalar Avance Obra Perú</title>
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#172f2f;font:1.125rem/1.5 system-ui,sans-serif}
+main{max-width:41rem;margin:auto;padding:1.3rem 1.1rem 3rem}
+header{display:flex;align-items:center;gap:.8rem;font-weight:750}img{border-radius:13px}
+small{display:block;font-weight:500;color:#435d58}h1{font-size:clamp(1.8rem,6vw,2.5rem);letter-spacing:-.035em;line-height:1.12;margin:1.4rem 0 1rem}
+nav{display:flex;background:#e1e7e2;border-radius:12px;padding:4px;gap:5px}
+nav a{flex:1;color:inherit;padding:.65rem;font-weight:bold;text-decoration:none;text-align:center}
+nav [aria-current]{background:#143f39;color:white;border-radius:9px}
+section{padding:1rem 0}h2{font-size:1.28rem;margin:.7rem 0}p{margin:.65rem 0}ol{padding-left:1.65rem}
+li{padding-left:.25rem;margin:.7rem 0}li::marker{font-weight:750;color:#9b1832}
+.action{display:block;text-align:center;background:#ffcd43;padding:1rem .4rem;border-radius:12px;color:#142626;font-weight:750;text-decoration:none;font-size:1.17rem;margin-bottom:.5rem}
+a{color:#10594e}a:focus-visible,summary:focus-visible{outline:3px solid #b61634;outline-offset:3px}
+details{padding:.9rem 0;border-top:1px solid #b9cac6}summary{cursor:pointer;font-weight:700}
+aside{background:#e5eee9;padding:1rem;border-radius:10px;margin:1rem 0}aside h2{margin-top:0}
+footer{border-top:1px solid #b9cac6;padding-top:1rem;font-size:1rem}
+button{border:2px solid #143f39;background:white;color:#143f39;font:inherit;font-weight:bold;padding:.7rem 1rem;border-radius:10px;cursor:pointer}
+li,footer{overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<header><img src="icon.png" alt="" width="55" height="55"><div>Avance Obra Perú<small>Prueba sin servidor · 0.21.8</small></div></header>
+<h1>Instala la app en tu celular</h1>
+<nav aria-label="Elige tu celular"><a href="#android">Android</a><a href="#iphone">iPhone</a></nav>
+<section id="android" aria-label="Android">
+<a class="action" href="https://github.com/aecorrea10/avance-obra-peru/releases/download/v0.21.8/AvanceObra-pe-0.21.8-sin-servidor.apk">Descargar para Android ↓</a>
+<small>Archivo APK de Perú · Usa wifi si la señal es débil.</small>
+<h2>Después de descargar</h2>
+<ol><li>Abre <b>Descargas</b> y toca el archivo <b>AvanceObra-pe-0.21.8-sin-servidor.apk</b>.</li>
+<li>Si Android te pide permiso para instalar desde tu navegador, concédelo solo para esta instalación. Vuelve al archivo y toca <b>Instalar</b>.</li>
+<li>Desactiva ese permiso temporal y abre <b>Avance Obra Perú</b>. Busca el ícono rojo.</li></ol>
+<details><summary>¿La descarga no empieza?</summary><p>Abre esta página en Chrome, comprueba tu conexión y revisa Descargas antes de volver a tocar el botón. Si Play Protect bloquea la instalación, mantén la protección activa y avisa a quien te invitó.</p></details>
+</section>
+<section id="iphone" aria-label="iPhone">
+<!-- INICIO IOS -->
+<h2>La prueba para iPhone aún no está disponible</h2>
+<p>Cuando Apple apruebe la versión para Perú, aquí encontrarás el enlace de TestFlight. Guarda esta página para volver más tarde.</p>
+<!-- FIN IOS -->
+</section>
+<aside><h2>Tu primera entrega</h2><p>Toca <b>Empezar</b>, lee el aviso e ingresa tus datos y tu correo. Si te invitaron a una obra, elige <b>Tengo una invitación</b> y abre el archivo recibido.</p>
+<p>Si trabajas por tu cuenta, elige <b>Nueva obra</b>. Registra un avance de prueba, toma una foto y toca <b>Sellar y cerrar</b>. Revisa el destinatario y envía el correo.</p></aside>
+<details><summary>¿No se abre el correo?</summary><p>Toca <b>Guardar copia ZIP</b>, elige Gmail u otra aplicación e ingresa el destinatario. Confirma que recibió el archivo antes de borrar cualquier copia.</p></details>
+<details><summary>¿Dónde quedan mis registros?</summary><p>Se guardan en este celular. No hay panel ni copia automática en la nube. Envía o guarda tus entregas fuera de la app antes de desinstalarla.</p></details>
+<details><summary>¿Cuánto dura la prueba?</summary><p>La captura está disponible durante 30 días desde que se compiló la versión. Consulta la fecha exacta en <b>Ayuda</b>. Después podrás consultar y enviar lo que ya registraste.</p></details>
+<footer><button id="compartir" hidden>Compartir instalación</button>
+<p id="estado" role="status"></p>
+Comparte <a href="./">esta página de Perú</a> para que cada persona elija su celular. El archivo de invitación a una obra se envía por separado.</footer>
+</main>
+<script>
+function mostrar(){
+ const id=['#iphone','#android'].includes(location.hash)?location.hash:(/iPhone|iPad|iPod/.test(navigator.userAgent)?'#iphone':'#android');
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('section').forEach(s=>s.hidden='#'+s.id!==id);
+}
+document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();history.pushState(null,'',a.hash);mostrar()});
+window.onpopstate=mostrar;mostrar();
+const compartir=document.getElementById('compartir');
+const estado=document.getElementById('estado');
+const enlace='https://aecorrea10.github.io/avance-obra-peru/';
+compartir.hidden=false;
+if(!navigator.share) compartir.textContent='Copiar enlace de instalación';
+compartir.onclick=async()=>{
+ try{
+  if(navigator.share) await navigator.share({title:document.title,url:enlace});
+  else {await navigator.clipboard.writeText(enlace); estado.textContent='Enlace de Perú copiado.'}
+ }catch(error){if(error.name!=='AbortError')estado.textContent=enlace}
+};
+</script></body></html>
